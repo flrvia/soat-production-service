@@ -1,0 +1,30 @@
+services:
+  app:
+    build: .
+    environment:
+      NODE_ENV: development
+      RABBITMQ_URL: amqp://rabbitmq:5672
+      DATABASE_URL: postgresql://service:service@database:5432/service
+
+    ports:
+      - "3000:3000"
+    depends_on:
+      - database
+      - rabbitmq
+
+  database:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: service
+      POSTGRES_USER: service
+      POSTGRES_PASSWORD: service
+      MONGO_INITDB_ROOT_USERNAME: service
+      MONGO_INITDB_ROOT_PASSWORD: service
+    ports:
+      - "5432:5432"
+
+  rabbitmq:
+    image: rabbitmq:3.13-management-alpine
+    ports:
+      - "5672:5672"
+      - "15672:15672"
